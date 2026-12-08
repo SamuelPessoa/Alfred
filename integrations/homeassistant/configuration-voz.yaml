@@ -1,0 +1,33 @@
+# Juntar ao configuration.yaml do Home Assistant.
+# TROQUE as entidades (light.quarto, switch.abajur, switch.ventilador) pelas reais.
+intent_script:
+  QuartoLuzLigar:
+    action:
+      - action: homeassistant.turn_on
+        target: {entity_id: light.quarto}
+    speech: {text: "Luz acesa, senhor."}
+  QuartoLuzDesligar:
+    action:
+      - action: homeassistant.turn_off
+        target: {entity_id: light.quarto}
+    speech: {text: "Luz apagada, senhor."}
+  QuartoAbajurLigar:
+    action:
+      - action: homeassistant.turn_on
+        target: {entity_id: switch.abajur}
+    speech: {text: "Abajur aceso, senhor."}
+  QuartoAbajurDesligar:
+    action:
+      - action: homeassistant.turn_off
+        target: {entity_id: switch.abajur}
+    speech: {text: "Abajur apagado, senhor."}
+  QuartoVentiladorLigar:
+    action:
+      - action: homeassistant.turn_on
+        target: {entity_id: switch.ventilador}
+    speech: {text: "Ventilador ligado, senhor."}
+  QuartoVentiladorDesligar:
+    action:
+      - action: homeassistant.turn_off
+        target: {entity_id: switch.ventilador}
+    speech: {text: "Ventilador desligado, senhor."}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloudflare Tunnel - Atlas
+After=network-online.target atlas-web.service
+Wants=network-online.target
+Requires=atlas-web.service
+
+[Service]
+Type=simple
+User=__ATLAS_USER__
+EnvironmentFile=__ATLAS_DIR__/.env
+ExecStart=/bin/bash -c '/usr/bin/cloudflared tunnel run --token ${CLOUDFLARE_TUNNEL_TOKEN}'
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

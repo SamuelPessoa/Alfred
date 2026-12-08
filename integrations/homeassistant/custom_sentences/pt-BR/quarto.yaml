@@ -1,0 +1,28 @@
+# Copiar para <config do HA>/custom_sentences/pt-BR/quarto.yaml
+# Sintaxe: (a|b) = alternativas, [x] = opcional.
+language: "pt-BR"
+intents:
+  QuartoLuzLigar:
+    data:
+      - sentences:
+          - "(liga|ligue|acende|acenda) a luz [do quarto]"
+  QuartoLuzDesligar:
+    data:
+      - sentences:
+          - "(desliga|desligue|apaga|apague) a luz [do quarto]"
+  QuartoAbajurLigar:
+    data:
+      - sentences:
+          - "(liga|ligue|acende|acenda) o abajur [do quarto]"
+  QuartoAbajurDesligar:
+    data:
+      - sentences:
+          - "(desliga|desligue|apaga|apague) o abajur [do quarto]"
+  QuartoVentiladorLigar:
+    data:
+      - sentences:
+          - "(liga|ligue) o ventilador [do quarto]"
+  QuartoVentiladorDesligar:
+    data:
+      - sentences:
+          - "(desliga|desligue) o ventilador [do quarto]"

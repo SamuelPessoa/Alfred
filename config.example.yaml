@@ -1,0 +1,95 @@
+# ============================================================
+# Configuração central do Atlas
+# Tudo que muda com frequência (modelo, endpoints, limites)
+# fica aqui — nunca hardcoded dentro do código.
+# ============================================================
+
+model:
+  # Pasta onde o modelo (pesos) fica de fato. Trocar de modelo = trocar
+  # o conteúdo desta pasta (ou apontar para outra) e reiniciar o servidor
+  # de inferência. O resto do sistema não muda.
+  path: "./models/qwen3.5-7b-9b-modificado"
+  # Pasta separada para adapters LoRA gerados pelo loop de aprendizado.
+  # Fica fora da pasta do modelo base para nunca sobrescrever o base.
+  adapters_path: "./models/adapters"
+  # Nome do modelo tal como registrado no servidor de inferência
+  # (Ollama: nome do Modelfile / vLLM-llama.cpp: nome do serve)
+  served_name: "alfred:latest"
+  # Endpoint OpenAI-compatible do servidor local (Ollama, vLLM, llama.cpp server, etc.)
+  api_base: "http://localhost:11434/v1"
+  api_key: "not-needed-local"
+  vision_capable: false     # o alfred:latest atual não declara visão (ollama show); OCR continua ativo
+  context_tokens: 32768     # janela do modelo. Com scripts/optimize_gpu.sh, 65536 cabe na RTX 4060
+  keep_alive: "30m"         # mantém o modelo na GPU entre mensagens
+  think: false              # true mostra o raciocínio (mais lento)
+  max_tokens: 4096           # reserva espaço para resposta dentro da janela do modelo
+  temperature: 0.2
+  request_timeout_seconds: 120
+  review_response_format: "json_schema"  # json_object ou prompt para outros servidores
+  review_max_tokens: 2048
+
+database:
+  url: "postgresql+psycopg2://atlas:atlas@localhost:5434/atlas_memory"
+
+rag:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  top_k: 6
+  min_similarity: 0.55
+
+vision:
+  screenshot_dir: "./logs/screens"
+  ocr_lang: "por+eng"
+  downscale_max_width: 1600   # reduz tamanho antes de mandar pro modelo/OCR
+
+audio:
+  # Transcrição de voz (botão de microfone no chat). Modelos maiores são
+  # mais precisos e mais lentos: tiny < base < small < medium < large-v3.
+  whisper_model: "small"
+  device: "cuda"           # RTX 4060: ~0,23 s contra ~2 s na CPU (precisa nvidia-cublas-cu12 no .venv-voz)
+  compute_type: "float16"  # use "int8" se voltar device para "cpu"
+  language: "pt"
+
+voz:                       # modo de voz (botão na interface); ver docs/voz-local.md
+  porta: 8766              # serviço local, só em 127.0.0.1
+  voz: "pm_alex"
+  velocidade: 0.9          # 1.0 = ritmo normal
+  dispositivo: "auto"      # auto, cuda ou cpu (Kokoro)
+  max_tokens: 300          # respostas curtas, para serem ouvidas
+
+agent:
+  max_steps_per_task: 0             # 0 = continua enquanto houver progresso
+  task_timeout_seconds: 1800        # orçamento de tempo; nunca registra limite como sucesso
+  max_stalled_steps: 8              # tentativas sem progresso antes de interromper
+  context_max_chars: 0              # 0 = calcula a partir de model.context_tokens
+  context_summary: true             # com o contexto cheio, o modelo resume o histórico antigo
+  review: "tools"                   # revisa a conclusão só quando houve ações; "always" revisa tudo
+  llm_retry_attempts: 3
+  retry_delay_seconds: 1.5
+  workspace_dir: "./workspace"     # sandbox onde o agente cria/edita/roda código
+  shell_timeout_seconds: 120
+  allow_shell: true
+  allow_screen_control: false      # mouse/teclado desligado por padrão, ligar com consciência do risco
+
+web:
+  host: "0.0.0.0"        # 0.0.0.0 pra aceitar acesso remoto (via VPN/tailnet, ver README)
+  port: 8765
+  # Token de acesso. Prefira definir via variável de ambiente ATLAS_WEB_TOKEN
+  # em vez de deixar aqui em texto puro.
+  token: ""   # defina via ATLAS_WEB_TOKEN
+  # A tela é vista sob demanda (botão "Ver tela agora" ou quando o agente
+  # chama see_screen) — não existe streaming contínuo, então não há
+  # configuração de fps/qualidade aqui.
+
+learning:
+  trajectories_path: "./logs/trajectories.jsonl"
+  min_trajectories_for_finetune: 50
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    epochs: 2
+    learning_rate: 0.0002
+
+security:
+  require_approval: true     # confirmação antes de alterações, execução e acesso à tela

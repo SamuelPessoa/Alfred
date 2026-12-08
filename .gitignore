@@ -1,0 +1,48 @@
+# Ambientes virtuais / dependências
+.venv/
+.venv-*/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Modelos de IA e binários pesados
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.jar
+*.apk
+models/adapters/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+config.yaml
+providers.json
+keys/
+*.key
+
+# Dados locais, logs, backups
+*.db
+*.db-shm
+*.db-wal
+logs/
+.backups/
+workspace/
+integrations/artex/data/
+integrations/artex/screenshots/
+
+# Builds
+dist/
+build/
+desktop/out/
+
+# SO / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

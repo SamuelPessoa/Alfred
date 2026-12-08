@@ -1,0 +1,5 @@
+# Optional integrations. Local lexical RAG works without downloads.
+sentence-transformers>=2.7.0
+faster-whisper>=1.0.0
+pyautogui>=0.9.54
+psycopg2-binary>=2.9.9
